@@ -5,7 +5,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
 
-Stochastic thermodynamics in Lean. The library builds the recorded flux layer for a finite Markov jump process in steady state: a finite state type, recorded forward fluxes and backward fluxes, all positive in the stated class, with the pairing fact that the backward flux of a pair is the forward flux of the swapped pair. For that class it defines the current, the entropy production term, and the entropy production as a sum over all ordered pairs, and it proves the first theorems of the class: the entropy term is nonnegative, the entropy term is symmetric under swapping the fluxes, the entropy production is nonnegative, and the current is antisymmetric. It states the thermodynamic uncertainty relation itself as a recorded schema form over recorded parameters, the bench task lean-tur-steady-state class, Barato and Seifert 2015. The product form of the relation is a named hypothesis def, `TURBound`. Two algebra theorems take `TURBound σ v m` as a named hypothesis and prove its ratio form and its precision form. No theorem proves `TURBound`. The detailed fluctuation theorem class, Crooks 1999, is also stated as a recorded schema form. No Markov process is constructed. Lean checks every theorem.
+Stochastic thermodynamics in Lean. The library builds the recorded flux layer for a finite Markov jump process in steady state: a finite state type, recorded forward fluxes and backward fluxes, all positive in the stated class, with the pairing fact that the backward flux of a pair is the forward flux of the swapped pair. For that class it defines the current, the entropy production term, and the entropy production as a sum over all ordered pairs, and it proves the first theorems of the class: the entropy term is nonnegative, the entropy term is symmetric under swapping the fluxes, the entropy production is nonnegative, and the current is antisymmetric. The ordered pair sum counts each unordered pair twice. The diagonal terms are zero. The sum therefore equals twice the standard steady-state entropy production rate. The positivity fields quantify over all pairs including i = j, so the record requires positive self-loop fluxes, and every pair of states is connected in both directions. It states the thermodynamic uncertainty relation itself as a recorded schema form over recorded parameters, the bench task lean-tur-steady-state class, Barato and Seifert 2015. The product form of the relation is a named hypothesis def, `TURBound`. Two algebra theorems take `TURBound σ v m` as a named hypothesis and prove its ratio form and its precision form. No theorem proves `TURBound`. The detailed fluctuation theorem class, Crooks 1999, is also stated as a recorded schema form. No Markov process is constructed. Lean checks every theorem.
 
 ## Part of Physics in Lean
 
@@ -47,10 +47,10 @@ Lean exits 0, no sorry, no admit.
 
 ## What this project covers
 
-- Recorded forward and backward fluxes on a finite state type, all positive in the stated class, with the pairing fact.
+- Recorded forward and backward fluxes on a finite state type, all positive in the stated class, with the pairing fact. The positivity fields quantify over all pairs including i = j, so the record requires positive self-loop fluxes, and every pair of states is connected in both directions.
 - The current of a pair, and its antisymmetry under the pairing fact.
 - The entropy production term of a pair, its nonnegativity, and its swap symmetry.
-- The entropy production of a record as a sum over all ordered pairs, and its nonnegativity.
+- The entropy production of a record as a sum over all ordered pairs, and its nonnegativity. The ordered pair sum counts each unordered pair twice. The diagonal terms are zero. The sum therefore equals twice the standard steady-state entropy production rate.
 - The ratio form of the TUR as algebra. The theorem takes `TURBound σ v m` as a named hypothesis, the hypothesis form of the TUR in this file.
 - The precision form of the TUR as algebra. The theorem takes `TURBound σ v m` as a named hypothesis, the hypothesis form of the TUR in this file.
 - Recorded schema forms, in Lean, of the thermodynamic uncertainty relation class and the detailed fluctuation theorem class.
@@ -81,7 +81,7 @@ Every file must pass with exit 0. Every file must have no sorry. Every file may 
 
 - Every item needs Lean exit 0, no sorry, and only three axioms: propext, Classical.choice, and Quot.sound.
 - A definition with no theorem is a definition. We label a theorem about algebra as algebra.
-- We claim no proof unless Lean checks it. Each gap file lists every hypothesis with no Lean proof. For each one, it names the paper and theorem that prove it in mathematics. If no paper proves it, the file says `open`.
+- We claim no proof unless Lean checks it. Each gap file lists every hypothesis with no Lean proof. Each line names a paper and the result it covers, or marks the layer open in Lean.
 - AI tools draft the Lean code. Lean checks every claim. An independent judge pass checks each claim against the files. A human approves each push.
 
 ## Prior work

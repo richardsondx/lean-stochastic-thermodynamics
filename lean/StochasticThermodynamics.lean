@@ -19,11 +19,14 @@ ordered pair of states carries a forward flux and a
 backward flux. Their difference is the steady-state
 current. The entropy production rate is a sum over pairs
 of a flux difference times the log of a flux ratio.
-Seifert reviewed the field in 2005. Barato and Seifert
-proved the thermodynamic uncertainty relation in 2015:
-for a steady-state current, the relative uncertainty,
-variance over mean squared, is at least 2 over the
-entropy production rate. Jarzynski (1997) and Crooks
+Seifert wrote a research letter on the field in 2005.
+The review is Seifert 2012. Barato and Seifert proposed
+the thermodynamic uncertainty relation in 2015 and
+proved restricted cases. The general proof for finite
+Markov jump processes is Gingrich, Horowitz, Perunov
+and England (2016). For a steady-state current, the
+relative uncertainty, variance over mean squared, is
+at least 2 over the entropy production rate. Jarzynski (1997) and Crooks
 (1999) proved fluctuation theorems for driven systems.
 
 The OpenRSI bench task this library records in schema
@@ -91,7 +94,11 @@ structure FluxData (ι : Type*) [Fintype ι] where
   pairing : ∀ i j, B i j = F j i
 
 /-- The entropy production of a flux record: the sum of
-the entropy term over all ordered pairs. -/
+the entropy term over all ordered pairs. The ordered
+pair sum counts each unordered pair twice. The diagonal
+terms, with i equal to j, are zero. This sum therefore
+equals twice the standard steady-state entropy
+production rate. -/
 noncomputable def entropyProduction {ι : Type*} [Fintype ι]
     (d : FluxData ι) : ℝ :=
   ∑ i, ∑ j, entropyTerm (d.F i j) (d.B i j)
@@ -115,7 +122,10 @@ and current mean `m`, the relative uncertainty `v / m^2`
 is at least `2 / σ`. The parameters are recorded numbers.
 No Markov process is constructed here, and the variance
 and the mean are not built from a process. This file
-does not prove this statement. Source: Barato and
+does not prove this statement. The intended domain is
+sigma above zero, m not zero, and v at least zero, with
+sigma read as the entropy production rate. The bare Prop
+does not record those conditions. Source: Barato and
 Seifert, Thermodynamic uncertainty relation for
 biomolecular processes, Physical Review Letters 114
 (2015). -/
