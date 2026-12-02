@@ -1,0 +1,17 @@
+# GAP, lean-stochastic-thermodynamics
+
+One line per unproved hypothesis. Each line names a paper and a theorem, or the word open.
+
+- G1: The thermodynamic uncertainty relation at process level: for a steady-state current of a finite Markov jump process, the relative uncertainty is at least 2 over the entropy production rate. Source: Barato and Seifert, Thermodynamic uncertainty relation for biomolecular processes, Physical Review Letters 114 (2015). Status: stated in Lean as a recorded schema form, TURStatement, over recorded parameters, not proved. The product form TURBound enters two algebra theorems as a named hypothesis. No theorem proves TURBound.
+- G2: Stochastic thermodynamics and entropy production at process level: the entropy production of a jump process as a path quantity, with its mean as the steady-state rate. Source: Seifert, Entropy production along a stochastic trajectory and an integral fluctuation theorem, Physical Review Letters 95 (2005), and the review Stochastic thermodynamics, fluctuation theorems and molecular machines, Reports on Progress in Physics 75 (2012). Status: the recorded flux sum is defined and its nonnegativity is proved here. The path level definition is open in Lean.
+- G3: The fluctuation theorems as classes: the Jarzynski equality and the Crooks relation for driven processes. Source: Jarzynski, Nonequilibrium equality for free energy differences, Physical Review Letters 78 (1997), and Crooks, Entropy production fluctuation theorem and the nonequilibrium work relation for free energy differences, Physical Review E 60 (1999). Status: the Crooks class is stated in Lean as a recorded schema form, FluctuationStatement, over recorded parameters, not proved. The Jarzynski integral form is not stated in Lean. Both are open in Lean at process level.
+- G4: The continuous-time Markov jump process layer in Lean: a jump process on a finite state type, its generator, its steady state, and its path measure. Source: open. Status: open in Lean. Mathlib holds probability kernels, martingales, adapted processes, and Markov categories at the level the audit supports. It holds no jump process layer, no steady-state current layer, and no entropy production layer.
+- G5: The zero-flux boundary of the recorded entropy production class: pairs with a zero flux, where the log ratio needs a limit convention, with the term read as 0 in the limit. Source: open. Status: open. The recorded class in this file takes every flux as positive, so the boundary case is outside the class.
+- G6: The variance of a current as a process quantity: the step from the recorded numbers σ, v, and m to the entropy production rate, the variance, and the mean of a current of an actual process. Source: open. Status: open in Lean. That step needs the jump process layer of G4.
+- G7: The finite-time and first-passage thermodynamic uncertainty relation variants. Source: Gingrich, Horowitz, Perunov, and England, Near-optimal protocols in complex nonequilibrium transformations, Physical Review Letters 116 (2016), for the finite-time form. Status: not built. No variant is stated in Lean.
+
+## Non-claims
+
+- This library states a recorded schema form of the thermodynamic uncertainty relation. It does not prove it.
+- It proves entropy production nonnegativity in the recorded flux class, and two algebra consequences that take the product form TURBound as a named hypothesis.
+- It does not construct a Markov jump process.
